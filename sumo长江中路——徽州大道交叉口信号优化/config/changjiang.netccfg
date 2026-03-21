@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+    <input>
+        <node-files value="changjiang.nod.xml"/>
+        <edge-files value="changjiang.edg.xml"/>
+        <connection-files value="changjiang.con.xml"/>
+        <tllogic-files value="changjiang.tll.xml"/>
+    </input>
+    <output>
+        <output-file value="changjiang.net.xml"/>
+    </output>
+    <processing>
+        <no-turnarounds value="true"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="false"/>
+        <ignore-errors value="true"/>
+    </processing>
+</configuration>

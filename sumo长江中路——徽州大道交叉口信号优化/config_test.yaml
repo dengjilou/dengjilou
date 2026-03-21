@@ -1,0 +1,38 @@
+# 简化路网测试配置 - 验证算法能否产生延误
+
+# SUMO 仿真配置
+sumo:
+  gui_path: "D:\\DLR\\SUMO\\bin\\sumo-gui.exe"
+  config_path: "config\\test.sumocfg"
+  remote_port: 8813
+  simulation_duration: 1800  # 缩短到 1800 秒，更容易产生拥堵
+
+# 遗传算法参数
+genetic_algorithm:
+  population_size: 10  # 减少种群
+  generations: 20      # 减少代数
+  crossover_rate: 0.8
+  mutation_rate: 0.1
+  phase_min: 5   # 更小的绿灯范围
+  phase_max: 20  # 强制制造严重拥堵
+
+# 路口配置（简化路网）
+intersection:
+  tls_id: "J1"
+  num_phases: 4
+  yellow_time: 3
+  name: "测试路口"
+
+# 输出配置
+output:
+  results_dir: "results_test"
+  save_csv: true
+  save_charts: true
+  generate_report: true
+  auto_cleanup: true
+  
+# 项目亮点
+highlights:
+  - "简化路网测试 - 验证算法有效性"
+  - "人为制造严重拥堵"
+  - "流量×极短绿灯"

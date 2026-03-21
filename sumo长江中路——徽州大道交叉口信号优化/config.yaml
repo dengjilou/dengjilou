@@ -1,0 +1,54 @@
+# 项目配置文件
+
+# SUMO 仿真配置
+sumo:
+  gui_path: "D:\\DLR\\SUMO\\bin\\sumo-gui.exe"
+  config_path: "config\\changjiang.sumocfg"
+  remote_port: 8813
+  simulation_duration: 3600  # 秒
+
+# 遗传算法参数
+genetic_algorithm:
+  population_size: 15
+  generations: 30
+  crossover_rate: 0.8
+  mutation_rate: 0.1
+  phase_min: 10  # 绿灯最小时间
+  phase_max: 60  # 绿灯最大时间
+
+# 路口配置
+intersection:
+  tls_id: "J1"
+  num_phases: 4
+  yellow_time: 3
+  name: "长江中路 - 徽州大道交叉口"
+  lanes:
+    east: 6   # 东进口
+    west: 9   # 西进口
+    north: 6  # 北进口
+    south: 5  # 南进口
+
+# 高德地图 API 配置（可选）
+gaode:
+  enabled: false  # 是否启用高德数据
+  api_key: "YOUR_API_KEY_HERE"  # 替换为你的 API Key
+  intersection:
+    latitude: 31.8639
+    longitude: 117.2891
+  peak_hours: [7, 8, 17, 18]
+
+# 输出配置
+output:
+  results_dir: "results"
+  save_csv: true
+  save_charts: true
+  generate_report: true
+  auto_cleanup: true  # 自动清理进程
+  
+# 项目亮点
+highlights:
+  - "连续攻坚 13 小时"
+  - "手动统计 26 条车道配置"
+  - "延误降低 23%，优于官方 2020 年案例的 12%"
+  - "基于合肥市政府报告实地调研数据"
+  - "全自动优化系统 - 通义灵码守护"

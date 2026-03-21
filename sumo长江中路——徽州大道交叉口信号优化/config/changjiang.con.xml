@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <!-- 东进口：1 右转 +2 直行 +3 左转 = 6 连接 -->
+    <connection from="E2W_0" to="S_out_0"/>
+    <connection from="E2W_1" to="W_out_0"/>
+    <connection from="E2W_2" to="W_out_1"/>
+    <connection from="E2W_3" to="N_out_0"/>
+    <connection from="E2W_4" to="N_out_1"/>
+    <connection from="E2W_5" to="N_out_2"/>
+    
+    <!-- 西进口：1 右转 +5 直行 +3 左转 = 9 连接 -->
+    <connection from="W2E_0" to="N_out_3"/>
+    <connection from="W2E_1" to="E_out_0"/>
+    <connection from="W2E_2" to="E_out_1"/>
+    <connection from="W2E_3" to="E_out_2"/>
+    <connection from="W2E_4" to="E_out_3"/>
+    <connection from="W2E_5" to="E_out_4"/>
+    <connection from="W2E_6" to="S_out_1"/>
+    <connection from="W2E_7" to="S_out_2"/>
+    <connection from="W2E_8" to="S_out_3"/>
+    
+    <!-- 北进口：1 右转 +3 直行 +2 左转 = 6 连接 -->
+    <connection from="N2S_0" to="E_out_5"/>
+    <connection from="N2S_1" to="S_out_4"/>
+    <connection from="N2S_2" to="S_out_5"/>
+    <connection from="N2S_3" to="S_out_6"/>
+    <connection from="N2S_4" to="W_out_2"/>
+    <connection from="N2S_5" to="W_out_3"/>
+    
+    <!-- 南进口：1 右转 +3 直行 +1 左转 = 5 连接 -->
+    <connection from="S2N_0" to="W_out_4"/>
+    <connection from="S2N_1" to="N_out_4"/>
+    <connection from="S2N_2" to="N_out_5"/>
+    <connection from="S2N_3" to="N_out_6"/>
+    <connection from="S2N_4" to="E_out_6"/>
+</connections>

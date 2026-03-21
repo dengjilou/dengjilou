@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="J1" x="0" y="0" type="traffic_light"/>
+    <node id="E_start" x="150" y="0" type="traffic_light"/>
+    <node id="W_start" x="-150" y="0" type="priority"/>
+    <node id="N_start" x="0" y="150" type="priority"/>
+    <node id="S_start" x="0" y="-150" type="priority"/>
+</nodes>

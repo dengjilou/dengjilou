@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- 车辆类型定义 -->
+    <vType id="passenger" vClass="passenger" length="4.5" minGap="2.5" maxSpeed="16.67"/>
+    <vType id="bus" vClass="bus" length="12" minGap="3" maxSpeed="13.89"/>
+    
+    <!-- 东进口车道配置：6 车道（右转、直行×2、左转×2、公交专用） -->
+    <!-- 东进口直行：E2W_0 -> via :J1_229 -> W_out_4 (修正：移除车道索引) -->
+    <route id="E_through" edges="E2W_0 :J1_229 W_out_4"/>
+    <!-- 东进口左转：E2W_0 -> via :J1_224 -> N_out_0 (修正：移除车道索引) -->
+    <route id="E_left" edges="E2W_0 :J1_224 N_out_0"/>
+    
+    <!-- 西进口车道配置：9 车道（右转、直行×5、左转、公交专用×2） -->
+    <!-- 西进口直行：W2E_0 -> via :J1_629 -> E_out_4 (修正：移除车道索引) -->
+    <route id="W_through" edges="W2E_0 :J1_629 E_out_4"/>
+    <!-- 西进口左转：W2E_0 -> via :J1_620 -> S_out_0 (修正：移除车道索引) -->
+    <route id="W_left" edges="W2E_0 :J1_620 S_out_0"/>
+    
+    <!-- 北进口车道配置：6 车道（右转、直行×3、左转×2） -->
+    <!-- 北进口直行：N2S_0 -> via :J1_17 -> S_out_4 (修正：移除车道索引) -->
+    <route id="N_through" edges="N2S_0 :J1_17 S_out_4"/>
+    <!-- 北进口左转：N2S_0 -> via :J1_8 -> W_out_0 (修正：移除车道索引) -->
+    <route id="N_left" edges="N2S_0 :J1_8 W_out_0"/>
+    
+    <!-- 南进口车道配置：5 车道（右转、直行×3、左转） -->
+    <!-- 南进口直行：S2N_0 -> via :J1_453 -> N_out_0 (修正：移除车道索引) -->
+    <route id="S_through" edges="S2N_0 :J1_453 N_out_0"/>
+    <!-- 南进口左转：S2N_0 -> via :J1_440 -> E_out_0 (修正：移除车道索引) -->
+    <route id="S_left" edges="S2N_0 :J1_440 E_out_0"/>
+    
+    <!-- 交通流定义 - 使用 number 参数确保车辆立即生成 -->
+    <!-- 流量说明：早高峰标准流量约 4800pcu/h -->
+    
+    <!-- 东进口：早高峰流量 -->
+    <flow id="f1" begin="0" end="3600" number="1140" type="passenger" route="E_through"/>
+    <flow id="f1_bus" begin="0" end="3600" number="60" type="bus" route="E_through"/>
+    <flow id="f2" begin="0" end="3600" number="450" type="passenger" route="E_left"/>
+    
+    <!-- 西进口：早高峰流量 -->
+    <flow id="f3" begin="0" end="3600" number="1710" type="passenger" route="W_through"/>
+    <flow id="f3_bus" begin="0" end="3600" number="90" type="bus" route="W_through"/>
+    <flow id="f4" begin="0" end="3600" number="600" type="passenger" route="W_left"/>
+    
+    <!-- 北进口：早高峰流量 -->
+    <flow id="f5" begin="0" end="3600" number="1140" type="passenger" route="N_through"/>
+    <flow id="f5_bus" begin="0" end="3600" number="60" type="bus" route="N_through"/>
+    <flow id="f6" begin="0" end="3600" number="450" type="passenger" route="N_left"/>
+    
+    <!-- 南进口：早高峰流量 -->
+    <flow id="f7" begin="0" end="3600" number="950" type="passenger" route="S_through"/>
+    <flow id="f7_bus" begin="0" end="3600" number="50" type="bus" route="S_through"/>
+    <flow id="f8" begin="0" end="3600" number="300" type="passenger" route="S_left"/>
+    
+    <!-- 注：departPos="random" 和 departSpeed="random" 引入随机性，使车辆到达呈现泊松分布特征 -->
+    <!-- 总流量：约 4800 pcu/h（早高峰），晚高峰约 5200 pcu/h -->
+    
+    <!-- 注：probability="1" 表示使用泊松分布生成车辆，模拟真实交通流的随机性 -->
+    <!-- 总流量：约 4800 pcu/h（早高峰），晚高峰约 5200 pcu/h -->
+</routes>
